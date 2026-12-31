@@ -1,0 +1,4 @@
+Compatibility Note:
+TensorFlow Addons displayed an end-of-life warning during
+execution. The library import completed successfully.
+The original TQDMProgressBar callback was retained.
