@@ -64,7 +64,10 @@ ML_Lab/
 │   ├── reproduction_report.md
 │   └── experiment_notes.md
 ├── logs/
-│   └── training_log.txt
+│   └── environment.txt
+|   └── training_history.csv
+|   └── training_log.txt
+├── models/
 ├── notebooks/
 │   ├── README.md
 │   └── hat-yai-pm25-reproduction.ipynb
