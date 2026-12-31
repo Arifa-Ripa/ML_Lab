@@ -1,0 +1,33 @@
+# Training and Testing Log
+
+## Run 01: Main PM2.5 Forecasting Model
+
+**Model:** Model-ConvLSTM1D-BiLSTM
+
+### Training Configuration
+
+- Input window (W_in): 7
+- Output window (W_out): 1
+- Stride: 6
+- Batch size: 2
+- Epochs: 50
+- Learning rate: 0.001
+- Dataset: Hat Yai PM2.5 (2013–2023)
+- Training environment: Kaggle Notebook
+
+### Test Results
+
+| Metric | Value |
+|---|---:|
+| MSE | 7.199103 |
+| MAE | 2.177056 |
+| RMSE | 2.683114 |
+| R² Score | 0.632607 |
+
+### Model Checkpoint
+
+`Model-ConvLSTM1D-BiLSTM-pm-7-1-6-bs2-50ep.hdf5`
+
+### Status
+
+Successfully trained the model, loaded the saved checkpoint, and evaluated predictions on the test dataset.
