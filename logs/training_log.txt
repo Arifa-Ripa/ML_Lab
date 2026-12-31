@@ -64,3 +64,47 @@ This classification evaluation is an additional assessment of the regression pre
 ### Status
 
 Successfully trained the model, loaded the saved checkpoint, and evaluated predictions on the test dataset.
+
+
+
+## External Station Evaluation — Original Code (Run 01)
+
+**Model:** Model-ConvLSTM1D-BiLSTM
+
+**Checkpoint:** Model-ConvLSTM1D-BiLSTM-pm-7-1-6-bs2-50ep.hdf5
+
+**Dataset:** PM2.5 (2023) Selected App Dataset
+
+**Dataset shape:** 146 rows × 6 columns
+
+**Selected stations:** 80T, 63T, 78T, 62T
+
+**Input window:** 7
+
+**Output window:** 1
+
+**Stride:** 6
+
+### Results by Station
+
+| Station | MSE | MAE | RMSE | R² |
+|---|---:|---:|---:|---:|
+| 80T | 6.586874 | 2.194987 | 2.566491 | 0.801777 |
+| 63T | 14.072342 | 3.036906 | 3.751312 | 0.342037 |
+| 78T | 3.699944 | 1.739162 | 1.923524 | 0.682074 |
+| 62T | 19.462097 | 3.688927 | 4.411587 | 0.480374 |
+
+### Average Results Across Four Stations
+
+- Average MSE: 10.955314
+- Average MAE: 2.664996
+- Average RMSE: 3.163228
+- Average R²: 0.576566
+
+### Implementation Observation
+
+The original code initially selects 14 observations after the first 91 observations as y_test. However, y_test is subsequently overwritten with y.reshape(-1, 1) when W_out == 1.
+
+Consequently, the reported metrics do not evaluate the intended next 14 consecutive observations. They evaluate the targets generated from the initial sequence data.
+
+This behavior is documented to distinguish the original implementation from a corrected external forecasting evaluation.
