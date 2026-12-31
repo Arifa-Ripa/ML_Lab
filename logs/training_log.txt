@@ -24,6 +24,39 @@
 | RMSE | 2.683114 |
 | R² Score | 0.632607 |
 
+
+### Additional Evaluation: Classification Performance
+
+The continuous PM2.5 predictions were converted into pollution categories using the original `categorize()` function.
+
+**Observed categories:** 1, 2, 3
+
+**Actual category distribution:**
+- Level 1: 52
+- Level 2: 47
+- Level 3: 2
+
+**Classification Results:**
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 0.69 |
+| Macro Precision | 0.80 |
+| Macro Recall | 0.80 |
+| Macro F1-score | 0.79 |
+| Weighted F1-score | 0.69 |
+
+**Category-wise F1-score:**
+- Level 1: 0.66
+- Level 2: 0.71
+- Level 3: 1.00
+
+**Observation:**
+
+The model achieved 69% classification accuracy. It performed better in identifying Level 2 than Level 1. Although Level 3 achieved an F1-score of 1.00, it contained only two test observations, so this result should be interpreted cautiously.
+
+This classification evaluation is an additional assessment of the regression predictions, not a separate classification model.
+
 ### Model Checkpoint
 
 `Model-ConvLSTM1D-BiLSTM-pm-7-1-6-bs2-50ep.hdf5`
